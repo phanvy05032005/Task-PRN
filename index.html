@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edu Chatbot Project - Task List</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#f4f7fb;color:#1f2937;padding:30px;line-height:1.6}
+.container{max-width:1200px;margin:auto}
+.header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;padding:34px;border-radius:22px;margin-bottom:24px;box-shadow:0 12px 28px rgba(37,99,235,.25)}
+.header h1{font-size:34px;margin-bottom:8px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.summary-card{background:white;padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.summary-card span{color:#6b7280;font-size:14px}
+.summary-card strong{display:block;font-size:25px;color:#2563eb;margin-top:4px}
+.section-title{font-size:25px;margin:30px 0 16px}
+.task-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.card{background:white;padding:22px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.07);border:1px solid #e5e7eb}
+.task-card{position:relative;overflow:hidden}
+.task-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+.task-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+h2{font-size:20px;color:#111827}
+.owner{background:#eef2ff;color:#4338ca;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+ul{margin:12px 0 0 20px}
+li{margin-bottom:8px}
+.note{margin-top:14px;padding:13px;background:#fff7ed;border-left:4px solid #f97316;border-radius:10px;color:#9a3412}
+.note b{color:#c2410c}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+.plan{background:white;padding:26px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.08);border:1px solid #e5e7eb}
+.plan.premium{border:2px solid #7c3aed;position:relative}
+.badge{position:absolute;right:18px;top:18px;background:#7c3aed;color:white;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.plan h3{font-size:27px;margin-bottom:6px}
+.plan-desc{font-weight:700;color:#2563eb;margin-bottom:18px}
+.feature{display:flex;align-items:flex-start;gap:10px;margin:12px 0}
+.icon{font-weight:900;width:22px}
+.yes{color:#16a34a}
+.no{color:#dc2626}
+.footer-note{margin-top:24px;padding:20px;background:#ecfeff;border:1px solid #a5f3fc;border-radius:16px;color:#155e75}
+@media(max-width:650px){body{padding:18px}.header h1{font-size:26px}.task-top{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>Edu Chatbot Project - Task Management</h1>
+<p>Danh sách công việc, người phụ trách và các lưu ý nghiệp vụ cần xem kỹ trước khi triển khai.</p>
+</div>
+
+<div class="summary">
+<div class="summary-card"><span>Tổng số task</span><strong>8</strong></div>
+<div class="summary-card"><span>Trọng tâm</span><strong>AI + RAG</strong></div>
+<div class="summary-card"><span>Realtime</span><strong>SignalR</strong></div>
+<div class="summary-card"><span>Gói dịch vụ</span><strong>Basic / Premium</strong></div>
+</div>
+
+<h2 class="section-title">Danh sách công việc</h2>
+
+<div class="task-grid">
+<div class="card task-card">
+<div class="task-top"><h2>1. Chat AI - Streaming Response</h2><span class="owner">Phú</span></div>
+<p>Hiển thị câu trả lời dần giống ChatGPT, không trả về một cục khiến người dùng phải chờ lâu.</p>
+<ul>
+<li>Tìm hiểu streaming response.</li>
+<li>Tích hợp streaming vào UI chat.</li>
+<li>Hiển thị trạng thái typing/loading.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Kiểm tra kỹ phần lưu lịch sử chat để không bị lưu thiếu nội dung.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>2. Chặn câu hỏi ngoài tài liệu</h2><span class="owner">Phú</span></div>
+<p>Nếu câu hỏi không liên quan tài liệu upload, AI không được tự trả lời kiến thức bên ngoài.</p>
+<ul>
+<li>Kiểm tra retrieval/chunking.</li>
+<li>Thiết lập similarity threshold.</li>
+<li>Ngoài phạm vi tài liệu thì hiển thị thông báo phù hợp.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Cần thống nhất AI chỉ trả lời dựa trên tài liệu upload.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>3. Hiển thị nguồn tham khảo</h2><span class="owner">Phú</span></div>
+<p>Khi AI trả lời, cần hiển thị document, nguồn tham khảo và score liên quan.</p>
+<ul>
+<li>Trả về tên document/source.</li>
+<li>Hiển thị score hoặc confidence.</li>
+<li>Cho học sinh click vào tài liệu để xem trực tiếp.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Cần xem kỹ score nên hiển thị cho học sinh hay chỉ admin/lecturer.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>4. SignalR - Assign Course Realtime</h2><span class="owner">Vy</span></div>
+<p>Khi admin gán course cho lecturer, lecturer phải thấy course mới ngay mà không cần reload.</p>
+<ul>
+<li>Gửi SignalR event sau khi assign course thành công.</li>
+<li>Lecturer UI lắng nghe event.</li>
+<li>Cập nhật danh sách course realtime.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Chỉ lecturer được assign mới được nhận event.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>5. Admin - Edit Student/Lecturer</h2><span class="owner">Trung</span></div>
+<p>Xem lại quyền admin khi edit email, full name và role của student/lecturer.</p>
+<ul>
+<li>Edit email và full name.</li>
+<li>Validate email không trùng.</li>
+<li>Xem xét có được đổi role trực tiếp không.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Nếu đổi role thì cần kiểm tra ảnh hưởng đến course/enrollment.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>6. Admin UI - Gộp Form Create Account</h2><span class="owner">Tín</span></div>
+<p>Không cần 2 tab tạo Lecturer và Student riêng, chỉ cần một form chung có dropdown chọn role.</p>
+<ul>
+<li>Tạo form Create Account chung.</li>
+<li>Dropdown chọn Student hoặc Lecturer.</li>
+<li>Tham khảo UI bằng AI trước khi làm.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Kiểm tra field nào dùng chung, field nào phụ thuộc từng role.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>7. Lecturer Dashboard</h2><span class="owner">Tín</span></div>
+<p>Lecturer vào dashboard phải thấy danh sách môn học/course được admin assign.</p>
+<ul>
+<li>Lấy course theo lecturer đang đăng nhập.</li>
+<li>Hiển thị tên môn, mã môn, mô tả.</li>
+<li>Có nút xem chi tiết course.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Lecturer chỉ được thấy dữ liệu của mình.</div>
+</div>
+
+<div class="card task-card">
+<div class="task-top"><h2>8. Subscription & Payment</h2><span class="owner">Tâm</span></div>
+<p>Tìm hiểu phần gói dịch vụ và payment. Làm document trước khi code.</p>
+<ul>
+<li>Xác định rõ 2 gói Basic và Premium.</li>
+<li>Basic không có quiz.</li>
+<li>Premium có quiz.</li>
+<li>Xem thêm phần payment.</li>
+</ul>
+<div class="note"><b>Lưu ý nghiệp vụ:</b> Cần làm rõ quiz được tạo từ tài liệu upload hay từ ngân hàng câu hỏi có sẵn.</div>
+</div>
+</div>
+
+<h2 class="section-title">Subscription Plans</h2>
+
+<div class="plans">
+<div class="plan">
+<h3>Basic</h3>
+<div class="plan-desc">Gói cơ bản cho học sinh dùng thử hoặc nhu cầu thấp</div>
+<div class="feature"><span class="icon yes">✓</span><span>5,000 tokens mỗi tháng</span></div>
+<div class="feature"><span class="icon yes">✓</span><span>Truy cập standard AI models</span></div>
+<div class="feature"><span class="icon yes">✓</span><span>Tốc độ phản hồi tiêu chuẩn</span></div>
+<div class="feature"><span class="icon no">×</span><span>Không bao gồm tính năng làm quiz</span></div>
+<div class="note"><b>Lưu ý:</b> Basic chỉ nên cho chat với tài liệu ở mức giới hạn, không mở quiz để tạo sự khác biệt với Premium.</div>
+</div>
+
+<div class="plan premium">
+<span class="badge">Đề xuất</span>
+<h3>Premium</h3>
+<div class="plan-desc">Gói nâng cao cho học sinh cần học tập đầy đủ hơn</div>
+<div class="feature"><span class="icon yes">✓</span><span>Nhiều tokens hơn mỗi tháng</span></div>
+<div class="feature"><span class="icon yes">✓</span><span>Tốc độ phản hồi ưu tiên hơn Basic</span></div>
+<div class="feature"><span class="icon yes">✓</span><span>Bao gồm tính năng làm quiz</span></div>
+<div class="note"><b>Lưu ý:</b> Premium cần làm rõ quiz được tạo từ tài liệu upload hay từ ngân hàng câu hỏi có sẵn.</div>
+</div>
+</div>
+
+<div class="footer-note">
+<b>Ghi chú chung:</b> Các thành viên phải xem kỹ nghiệp vụ trước khi code. Những phần chưa rõ như score AI, quyền edit role/email, giới hạn Basic/Premium, quiz và payment cần ghi lại thành document để review trước.
+</div>
+
+</div>
+</body>
+</html>
